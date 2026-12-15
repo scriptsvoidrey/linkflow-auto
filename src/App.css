@@ -1,0 +1,123 @@
+:root {
+  --bg: #0b0d10;
+  --card: #14171c;
+  --border: #22262e;
+  --text: #e6e8ec;
+  --muted: #8a8f98;
+  --accent: #4f8cff;
+  --danger: #ff5c5c;
+  --success: #3dd68c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.header { text-align: center; margin-bottom: 24px; }
+.header h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
+.subtitle { color: var(--muted); margin-top: 6px; font-size: 14px; }
+
+.main { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card h2 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+.card h3 { margin: 8px 0 6px; font-size: 14px; color: var(--muted); }
+
+.label { font-size: 13px; color: var(--muted); }
+.value { font-size: 14px; font-weight: 600; }
+
+.input-row { margin: 8px 0; }
+.url-input, .final-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0e1116;
+  color: var(--text);
+  font-size: 14px;
+}
+.url-input:focus, .final-input:focus { outline: none; border-color: var(--accent); }
+
+.btn-row { display: flex; gap: 12px; margin-top: 12px; }
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-start { background: var(--accent); color: #fff; flex: 1; }
+.btn-stop { background: var(--danger); color: #fff; flex: 1; }
+.btn-copy { background: var(--success); color: #000; }
+.btn-small { padding: 6px 12px; font-size: 12px; background: var(--border); color: var(--text); }
+
+.row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+
+.progress-wrap { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.progress-bar { flex: 1; height: 10px; background: #0e1116; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); }
+.progress-fill { height: 100%; background: var(--accent); transition: width 0.3s; }
+.progress-text { font-size: 13px; color: var(--muted); width: 40px; text-align: right; }
+
+.console {
+  background: #0e1116;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  height: 240px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 12px;
+}
+.console-line { padding: 2px 0; display: flex; gap: 8px; }
+.console-time { color: var(--muted); }
+.console-msg { flex: 1; word-break: break-word; }
+.console-line.error .console-msg { color: var(--danger); }
+.console-line.final .console-msg { color: var(--success); }
+.console-line.muted { color: var(--muted); }
+
+.tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tasks ul { list-style: none; padding: 0; margin: 0; }
+.task { padding: 6px 8px; border-radius: 6px; margin: 4px 0; font-size: 13px; }
+.task.done { background: rgba(61, 214, 140, 0.15); color: var(--success); }
+.task.pending { background: rgba(255, 92, 92, 0.12); color: #ffb3b3; }
+
+.result-card { border-color: var(--success); }
+.final-row { display: flex; gap: 8px; }
+.final-input { flex: 1; }
+
+.error-card { border-color: var(--danger); }
+.error-card p { color: var(--danger); margin: 0; }
+
+.history-header { display: flex; justify-content: space-between; align-items: center; }
+.history-list { list-style: none; padding: 0; margin: 0; }
+.history-item { padding: 8px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.history-url { color: var(--text); word-break: break-all; }
+.history-meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.history-final { color: var(--success); font-size: 12px; word-break: break-all; margin-top: 2px; }
+
+.footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+
+@media (max-width: 600px) {
+  .tasks { grid-template-columns: 1fr; }
+  .btn-row { flex-direction: column; }
+}

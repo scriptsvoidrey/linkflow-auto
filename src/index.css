@@ -1,0 +1,3 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0d10; color: #e6e8ec; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+#root { max-width: 100%; margin: 0; text-align: left; border: none; min-height: 100svh; }

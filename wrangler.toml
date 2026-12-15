@@ -1,0 +1,8 @@
+name = "linkflow-auto"
+compatibility_date = "2026-12-14"
+pages_build_output_dir = "dist"
+
+[vars]
+MAX_REDIRECTS = "60"
+MAX_STEPS = "120"
+MAX_RUNTIME_MS = "55000"
